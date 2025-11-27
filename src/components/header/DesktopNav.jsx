@@ -1,26 +1,26 @@
 import { Link } from 'react-router-dom';
-import { IoIosWater } from 'react-icons/io';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 
 function DesktopNav({
   menuItems,
   isActive,
-  hoverItem,
-  setHoverItem,
+  // Remove unused hoverItem/setHoverItem props, not needed now
   scrollToTop,
 }) {
   const adminToken = localStorage.getItem('adminToken');
   const [hoveredIndex, setHoveredIndex] = useState(null);
 
-  useEffect(() => {
-    return () => setHoverItem(null);
-  }, [menuItems, setHoverItem]);
+  const handleMouseEnter = (index) => {
+    setHoveredIndex(index);
+  };
 
-  useEffect(() => {
-    if (hoveredIndex !== null) {
-      console.log(`메뉴 ${menuItems[hoveredIndex].text}에 마우스 오버됨`);
-    }
-  }, [hoveredIndex, menuItems]);
+  const handleMouseLeave = () => {
+    setHoveredIndex(null);
+  };
+
+  const handleLinkClick = () => {
+    if (scrollToTop) scrollToTop();
+  };
 
   const handleLogout = () => {
     localStorage.removeItem('adminToken');
@@ -28,98 +28,133 @@ function DesktopNav({
   };
 
   return (
-    <div className="hidden md:block font-sans">
-      <ul className="flex items-center space-x-8">
-        {menuItems.map((item, index) => {
-          const isHovered = hoveredIndex === index;
-          console.log(`${item.text} 메뉴 hover 상태:`, isHovered);
+    <>
+      <style>
+        {`
+          @keyframes lightSpread {
+            0% {
+              opacity: 0.45;
+              transform: translateX(-50%) scale(0.45, 0.25);
+            }
+            65% {
+              opacity: 0.45;
+              transform: translateX(-50%) scale(1.13, 0.73);
+            }
+            100% {
+              opacity: 0.45;
+              transform: translateX(-50%) scale(1.22, 0.65);
+            }
+          }
+          .light-spread-anim {
+            animation: lightSpread 0.55s ease;
+          }
+          .light-spread-show {
+            opacity: 0.5;
+            transform: translateX(-50%) scale(1,0.5);
+            background: radial-gradient(circle, #ae9723 0%, #ae9723bb 50%, #ae972388 85%, transparent 100%);
+            filter: blur(2.5px) brightness(1.2);
+            transition: opacity 0.3s;
+          }
+          .light-spread-hide {
+            opacity: 0;
+            transform: translateX(-50%) scale(1,0.5);
+            background: radial-gradient(circle, #ae9723 0%, #ae9723bb 50%, #ae972388 85%, transparent 100%);
+            filter: blur(2.5px) brightness(1.2);
+            transition: opacity 0.3s;
+          }
+          .underline-glow {
+            box-shadow: 0 0 14px 2px #ae9723, 0 0 32px 6px #ae9723cc;
+            background: #ae9723 !important;
+            position: relative;
+            z-index: 2;
+          }
+        `}
+      </style>
+      <div className="hidden md:block font-sans">
+        <ul className="flex items-center space-x-8">
+          {menuItems.map((item, index) => {
+            const isHovered = hoveredIndex === index;
+            const isSelected = isActive(item.path);
 
-          return (
-            <li key={index} className="relative group">
-              <Link
-                to={item.path}
-                className={`block py-2 text-black text-base relative hover:text-[#00939A] transition-colors duration-300
-                  ${isActive(item.path) ? 'text-[#00939A]' : ''}`}
-                onClick={scrollToTop}
-                onMouseEnter={() => {
-                  setHoverItem(index);
-                  setHoveredIndex(index);
-                  console.log(`${item.text} 메뉴에 마우스 진입`);
-                }}
-                onMouseLeave={() => {
-                  setHoverItem(null);
-                  setHoveredIndex(null);
-                  console.log(`${item.text} 메뉴에서 마우스 이탈`);
-                }}
-              >
-                {item.text}
-                <div className="absolute -top-6 left-1/2 transform -translate-x-1/2 pointer-events-none">
-                  <IoIosWater
-                    className={`text-[#00939A] transition-all duration-500
+            // 밑줄은: (호버중(마우스올림) 또는 현재 선택)일 때만!
+            const showUnderlineGlow = isHovered || isSelected;
+
+            return (
+              <li key={index} className="relative group">
+                <Link
+                  to={item.path}
+                  className={`block py-2 text-white text-base relative
+                    hover:text-[#ae9723] transition-colors duration-300
+                    ${isSelected ? 'text-[#ae9723]' : ''}`}
+                  onClick={handleLinkClick}
+                  onMouseEnter={() => handleMouseEnter(index)}
+                  onMouseLeave={handleMouseLeave}
+                >
+                  <span className="relative z-10">{item.text}</span>
+                  {/* 빛 번짐 효과 - 항상 같은 너비 유지 */}
+                  <span
+                    className={`
+                      pointer-events-none
+                      absolute left-1/2 top-1/2 z-0
+                      w-28 h-7
+                      rounded-full
+                      transition-all duration-400
+                      ${isHovered || isSelected ? 'light-spread-show' : 'light-spread-hide'}
+                      ${isHovered ? 'light-spread-anim' : ''}
+                    `}
+                    style={{
+                      top: '50%',
+                      left: '50%',
+                      transform: 'translateX(-50%) scale(1,0.5)'
+                    }}
+                  ></span>
+                  {/* 밑줄 + 빛번짐: 호버 또는 선택 시에만 보이게 */}
+                  <div
+                    className={`absolute bottom-0 left-0 w-full h-0.5 bg-[#ae9723] transform origin-left
                       ${
-                        isActive(item.path) || isHovered
-                          ? 'opacity-100 translate-y-4'
-                          : 'opacity-0 translate-y-0'
+                        showUnderlineGlow
+                          ? 'transition-transform duration-300 ease-out scale-x-100 underline-glow'
+                          : 'transition-transform duration-300 ease-out scale-x-0'
                       }`}
-                    size={16}
                   />
-                </div>
-                <div
-                  className={`absolute bottom-0 left-0 w-full h-0.5 bg-[#00939A] transform origin-left
-                    ${
-                      isActive(item.path) || isHovered
-                        ? 'transition-transform duration-300 ease-out scale-x-100'
-                        : 'transition-transform duration-300 ease-out scale-x-0'
-                    }`}
-                />
-                <div
-                  className={`absolute -bottom-1 left-1/2 transform -translate-x-1/2
-                    w-8 h-8 bg-[#00939A]/20 rounded-full
-                    ${
-                      isActive(item.path)
-                        ? 'animate-ripple opacity-100'
-                        : isHovered
-                        ? 'animate-rippleOnHover opacity-100'
-                        : 'opacity-0'
-                    }`}
-                />
-              </Link>
-            </li>
-          );
-        })}
-        <li>
-          {adminToken ? (
-            <div className="flex space-x-4">
+                </Link>
+              </li>
+            );
+          })}
+          <li>
+            {adminToken ? (
+              <div className="flex space-x-4">
+                <Link
+                  to="/inquiry-list"
+                  className="block py-2 px-4 bg-brand-green text-white rounded-full 
+                    hover:bg-brand-primary/90 hover:no-underline 
+                    transition-all duration-300 transform hover:scale-105"
+                >
+                  문의 목록보기
+                </Link>
+                <button
+                  onClick={handleLogout}
+                  className="block py-2 px-4 bg-red-500 text-white rounded-full 
+                    hover:bg-red-600 hover:no-underline 
+                    transition-all duration-300 transform hover:scale-105"
+                >
+                  관리자 로그아웃
+                </button>
+              </div>
+            ) : (
               <Link
-                to="/inquiry-list"
-                className="block py-2 px-4 bg-brand-green text-white rounded-full 
-                  hover:bg-brand-primary/90 hover:no-underline 
-                  transition-all duration-300 transform hover:scale-105"
+                to="/project-inquiry"
+                className="block py-2 px-4 bg-[#ae9723] text-white rounded
+                  hover:bg-[#987e1c] hover:no-underline 
+                  transition-all duration-300 transform hover:scale-105 text-base "
               >
-                문의 목록보기
+                프로젝트 문의하기
               </Link>
-              <button
-                onClick={handleLogout}
-                className="block py-2 px-4 bg-red-500 text-white rounded-full 
-                  hover:bg-red-600 hover:no-underline 
-                  transition-all duration-300 transform hover:scale-105"
-              >
-                관리자 로그아웃
-              </button>
-            </div>
-          ) : (
-            <Link
-              to="/project-inquiry"
-              className="block py-2 px-4 bg-brand-green text-white rounded-full 
-                hover:bg-brand-primary/90 hover:no-underline 
-                transition-all duration-300 transform hover:scale-105"
-            >
-              프로젝트 문의
-            </Link>
-          )}
-        </li>
-      </ul>
-    </div>
+            )}
+          </li>
+        </ul>
+      </div>
+    </>
   );
 }
 

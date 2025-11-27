@@ -2,14 +2,18 @@ import { Link } from 'react-router-dom';
 
 function Logo({ scrollToTop }) {
   return (
-    <div className="flex items-center">
+    <div className="flex items-center mt-12">
       <Link
         to="/"
-        className="text-4xl font-bold text-black  no-underline hover:no-underline hover:text-[#00939A] transition-colors duration-300 font-ssukssuk"
+        className="no-underline"
         id="logo"
         onClick={scrollToTop}
       >
-        Dongyu Portfolio
+        <img
+          src="/images/logoa.png"
+          alt="Logo"
+          className="w-2/3   h-2/3 object-contain"
+        />
       </Link>
     </div>
   );

@@ -19,7 +19,7 @@ module.exports = {
         },
       },
       fontFamily: {
-        sans: ['Noto Sans KR', 'sans-serif'],
+        sans: ['Pretendard', 'Noto Sans KR', 'sans-serif'],
         myeongjo: ['Nanum Myeongjo', 'serif'],
         penscript: ['Nanum Pen Script', 'cursive'],
         ssukssuk: ['Cafe24Ssukssuk', 'sans-serif'],

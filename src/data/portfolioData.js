@@ -1,6 +1,24 @@
 export const portfolioData = [
   {
     id: 1,
+    image: '/images/호랑이해골.jpg',
+    content: '호랑이 해골 일러스트',
+    title: '호랑이해골',
+    category: '일러스트',
+    contribution: '100%',
+    role: '일러스트 제작',
+  },
+  {
+    id: 2,
+    image: '/images/내 물고기.jpg',
+    content: '내 물고기 일러스트',
+    title: '행운',
+    category: '일러스트',
+    contribution: '100%',
+    role: '일러스트 제작',
+  },
+  {
+    id: 3,
     image: '/images/portofolio/icon.jpg',
     detailImages: ['/images/a.png', '/images/b.png', '/images/c.png'],
     content:
@@ -835,7 +853,7 @@ export const portfolioData = [
 이게 3번 프로젝트 `,
   },
   {
-    id: 2,
+    id: 4,
     image: '/images/gong1.png',
     detailImages: [
       '/images/gs/image.png',
@@ -1010,7 +1028,7 @@ export const portfolioData = [
 * a234bc6 - dongyu-youn, 2024-12-18 15:31:37 +0900 : feat: loop slide 변경 2024.12.18`,
   },
   {
-    id: 3,
+    id: 5,
     image: '/images/mainIcons/image.png',
     content: '공주 온밤',
     detailImages: [
@@ -1183,7 +1201,7 @@ export const portfolioData = [
 * 8805246 - dongyu-youn, 2024-12-16 15:19:25 +0900 : feat: header 폰트 수정`,
   },
   {
-    id: 4,
+    id: 6,
     image: '/images/about/tree/intercore.png',
     detailImages: [
       '/images/inter/image.png',
@@ -1202,7 +1220,7 @@ export const portfolioData = [
     ],
   },
   {
-    id: 5,
+    id: 7,
     image: '/images/portofolio/conpower.png',
     content: '콘파워',
     title: '콘파워',
@@ -1215,7 +1233,7 @@ export const portfolioData = [
     role: '앱 개발, 데이터베이스 설계',
   },
   {
-    id: 6,
+    id: 8,
     image: '/images/portofolio/aurem.png',
     content:
       '“인프라가 좁은 지역의 대학생들을 보고 좋은 팀을 만들어 주고 싶어 진행한 프로젝트 팀에 적절한 팀원을 자동으로 배치해주고 특정 금액을 걸어 프로젝트 완성시에만 환급받도록 하여 완성된 프로젝트를 보장해준다”',
@@ -1230,7 +1248,7 @@ export const portfolioData = [
     githubUrl: 'https://github.com/username/seohyun-tech',
   },
   {
-    id: 7,
+    id: 9,
     image: '/images/portofolio/eniac.jpeg',
     content: '에니악 홈페이지',
     title: '에니악 홈페이지',
@@ -1239,7 +1257,7 @@ export const portfolioData = [
     role: '반응형 웹사이트 개발',
   },
   {
-    id: 8,
+    id: 10,
     image: '/images/portofolio/Daljak.png',
     content: '달작',
     title: '달작',
@@ -1249,7 +1267,7 @@ export const portfolioData = [
     role: '웹사이트 개발, 유지보수',
   },
   {
-    id: 9,
+    id: 11,
     image: '/images/portofolio/yong.png',
     content: '영체갤러리 외주',
     title: '영체갤러리 외주',
@@ -1258,7 +1276,7 @@ export const portfolioData = [
     role: '앱 개발, 콘텐츠 관리',
   },
   {
-    id: 10,
+    id: 12,
     image: '/images/portofolio/daljak2.png',
     content: 'Daljak',
     title: 'Daljak',
@@ -1267,4 +1285,5 @@ export const portfolioData = [
     contribution: '80%',
     role: '웹사이트 프론트엔드 개발',
   },
+ 
 ];

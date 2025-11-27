@@ -1,4 +1,6 @@
 import MainContent from '../components/MainContent';
+import ExperienceSection from '../components/ExperienceSection';
+import ActivitySection from '../components/ActivitySection';
 import AboutSection from '../components/AboutSection';
 import ProjectSection from '../components/ProjectSection';
 import FaqSection from '../components/FaqSection';
@@ -11,6 +13,9 @@ function Home() {
     <div>
       <MainContent />
       <PortfolioSection />
+      <ExperienceSection />
+      <ActivitySection />
+    
       <AboutSection />
 
       <NewsletterSection />

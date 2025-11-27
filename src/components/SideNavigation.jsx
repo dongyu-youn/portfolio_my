@@ -94,11 +94,11 @@ function SideNavigation() {
           <button
             key={item.id}
             onClick={() => scrollToSection(item.id)}
-            className={`relative w-8 h-8 flex items-center justify-center transition-all duration-300 group`}
+            className={`relative w-12 h-12 flex items-center justify-center transition-all duration-300 group`}
           >
             <img
-              src="/images/moon.png"
-              alt="seed"
+              src="/images/star.png"
+              alt="navigation star"
               className={`absolute w-full h-full transition-all duration-300
                 ${
                   activeSection === item.id

@@ -1,64 +1,48 @@
 import 'animate.css';
-import { useEffect, useState } from 'react';
-import { TypeAnimation } from 'react-type-animation';
+
+// 배너 데이터 (이미지 정보만 유지)
+const bannerData = [
+  {
+    id: 1,
+    backgroundImage: '/images/banner/main.jpg'
+  }
+];
 
 function MainContent() {
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    setIsVisible(true);
-  }, []);
-
   return (
-    <section className="bg-brand-green font-ssukssuk w-full ">
-      <div className="container px-2 lg:mx-auto lg:h-[500px] sm:h-[300px] sm:mt-20 lg:mt-20 sm:max-w-[400px] lg:max-w-lg 2xl:max-w-2xl">
-        <div className="flex flex-row lg:flex-row items-center justify-start h-full">
-          {/* 왼쪽 텍스트 영역 */}
-          <div
-            className={`w-full sm:w-1/2 lg:w-1/2 text-white space-y-4 sm:space-y-2 lg:space-y-6 text-center lg:text-left flex flex-col justify-center h-full transition-all duration-1000 transform
-              ${
-                isVisible
-                  ? 'translate-y-0 opacity-100'
-                  : 'translate-y-10 opacity-0'
-              }`}
-            style={{ transitionDelay: '200ms' }}
-          >
-            <h2 className="text-2xl sm:text-2xl lg:text-6xl font-light text-[#b9f0ea] text-center whitespace-normal sm:whitespace-normal lg:whitespace-nowrap">
-              <TypeAnimation
-                sequence={['풀스택 개발자 윤동규', 1000]}
-                wrapper="span"
-                speed={-5}
-                style={{ display: 'inline-block' }}
-                repeat={1}
-              />
-            </h2>
-            <p className="text-lg sm:text-base lg:text-2xl font-light text-[#b9f0ea] text-center px-4">
-              주변 사람들에게 직접적으로 도움이 될 만한 프로젝트를 고안하고
-              공감하며 스스로 기획, 디자인, 코딩, 배포까지 도맡아 프로젝트를
-              진행하였습니다
-            </p>
-          </div>
-
-          {/* 오른쪽 이미지 영역 */}
-          <div
-            className={`w-full sm:w-1/2 lg:w-1/2 flex justify-center lg:ml-12 2xl:ml-36 items-center transition-all duration-1000 transform
-              ${
-                isVisible
-                  ? 'translate-y-0 opacity-100'
-                  : 'translate-y-10 opacity-0'
-              }`}
-            style={{ transitionDelay: '400ms' }}
-          >
-            <div className="relative flex justify-center items-center">
-              <img
-                src="/images/poket.jpg"
-                alt="Phone 1"
-                className={`transform h-[180px] sm:w-[220px] sm:h-[160px] lg:w-[380px] lg:h-[380px] hover:rotate-0 transition-all duration-1000 mix-blend-luminosity opacity-90 hover:opacity-100 hover:mix-blend-normal rounded-full object-cover object-[center_10%]
-                  `}
-              />
+    <section className="font-ssukssuk w-full min-h-screen flex justify-center items-center relative overflow-hidden p-0 m-0">
+      <div
+        className="w-full flex justify-center items-center relative p-0 m-0 h-full min-h-screen"
+      >
+        {bannerData.map((banner) => (
+          <div key={banner.id} className="w-full h-full relative">
+            <img
+              src={banner.backgroundImage}
+              alt=""
+              className="w-full h-full object-cover p-0 m-0 block"
+              style={{
+                maxHeight: '100vh',
+                minHeight: '100vh',
+                height: '100vh'
+              }}
+            />
+            {/* SVG 물결 효과 */}
+            <div className="absolute left-0 w-full" style={{ bottom: '-1px' }}>
+              <svg
+                viewBox="0 0 1440 100"
+                width="100%"
+                height="100%"
+                preserveAspectRatio="none"
+                style={{ display: "block" }}
+              >
+                <path
+                  d="M0,40 C360,100 1080,0 1440,40 L1440,100 L0,100 Z"
+                  fill="#fff"
+                />
+              </svg>
             </div>
           </div>
-        </div>
+        ))}
       </div>
     </section>
   );
